@@ -1,0 +1,93 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ── Light theme ─────────────────────────────────── */
+:root {
+  --bg-0: #faf8f4;
+  --bg-1: #f5f1ea;
+  --bg-2: #ede8df;
+  --bg-3: #e4ddd1;
+  --border: rgba(180,165,140,0.3);
+  --border-hover: rgba(140,110,70,0.5);
+  --accent: #8b6f47;
+  --accent-2: #c4956a;
+  --accent-light: rgba(139,111,71,0.11);
+  --text-1: #2c2416;
+  --text-2: #6b5a3e;
+  --text-3: #9e8a6e;
+  --green: #5a8a5a;
+  --yellow: #c4a028;
+  --orange: #c47028;
+  --red: #b84040;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 8px rgba(100,80,40,0.07);
+  --shadow-md: 0 6px 24px rgba(100,80,40,0.11);
+  --shadow-lg: 0 16px 48px rgba(100,80,40,0.15);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Warm dark theme — like candlelight, not a cave ─ */
+[data-theme="dark"] {
+  --bg-0: #18140e;
+  --bg-1: #201b13;
+  --bg-2: #29231a;
+  --bg-3: #342c20;
+  --border: rgba(196,149,106,0.16);
+  --border-hover: rgba(196,149,106,0.38);
+  --accent: #c4956a;
+  --accent-2: #d4a878;
+  --accent-light: rgba(196,149,106,0.14);
+  --text-1: #f0e6d4;
+  --text-2: #c8a87e;
+  --text-3: #7a6448;
+  --green: #6aab6a;
+  --yellow: #d4b040;
+  --orange: #d48040;
+  --red: #cc5050;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 6px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.6);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-0);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.28s ease, color 0.28s ease;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, textarea, select {
+  font-family: inherit;
+  outline: none;
+  border: none;
+  background: none;
+  color: var(--text-1);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select { color-scheme: dark; }
+
+@keyframes pulse {
+  0%,100% { opacity:1; }
+  50% { opacity:0.4; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

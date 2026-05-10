@@ -1,0 +1,130 @@
+.focus-overlay {
+  position: fixed; inset: 0;
+  background: rgba(44,36,22,0.5);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.focus-card {
+  text-align: center;
+  padding: 52px 64px;
+  background: var(--bg-0);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.7) inset;
+  max-width: 480px;
+  width: 90%;
+}
+
+.focus-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid rgba(139,111,71,0.25);
+  margin-bottom: 22px;
+}
+
+.focus-task {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text-1);
+  margin-bottom: 32px;
+  line-height: 1.35;
+}
+
+.focus-timer {
+  font-size: 68px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: -2px;
+  font-family: var(--font-serif);
+}
+
+.focus-duration-info {
+  font-size: 13px;
+  color: var(--text-3);
+  margin-bottom: 8px;
+}
+
+.focus-progress-bar {
+  width: 200px;
+  height: 4px;
+  background: var(--bg-3);
+  border-radius: 2px;
+  margin: 0 auto 28px;
+  overflow: hidden;
+}
+.focus-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+.focus-priority { font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 32px; }
+
+.focus-actions { display: flex; gap: 12px; justify-content: center; }
+.focus-btn { padding: 12px 28px; border-radius: 100px; font-size: 14px; font-weight: 600; transition: all 0.15s; }
+.focus-btn.complete { background: var(--green); color: #fff; box-shadow: 0 4px 16px rgba(90,138,90,0.3); }
+.focus-btn.complete:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(90,138,90,0.35); }
+.focus-btn.stop { background: var(--bg-2); color: var(--text-2); border: 1px solid var(--border) !important; }
+.focus-btn.stop:hover { color: var(--text-1); }
+
+/* Complete confirm dialog */
+.complete-confirm {
+  position: fixed; inset: 0;
+  background: rgba(44,36,22,0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+.complete-confirm-box {
+  background: var(--bg-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  max-width: 360px;
+}
+.complete-confirm-box h3 { font-family: var(--font-serif); font-size: 20px; font-style: italic; margin-bottom: 8px; }
+.complete-confirm-box p { font-size: 13px; color: var(--text-3); margin-bottom: 24px; }
+.confirm-actions { display: flex; gap: 10px; justify-content: center; }
+
+[data-theme="dark"] .focus-card {
+  background: var(--bg-1);
+  border-color: var(--border-hover);
+}
+[data-theme="dark"] .complete-confirm-box {
+  background: var(--bg-1);
+}
+
+/* Time tracking stats row */
+.focus-duration-info {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  margin: -8px 0 12px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Confirm dialog actions */
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}

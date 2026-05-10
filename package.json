@@ -1,0 +1,94 @@
+{
+  "name": "taskmaster",
+  "version": "1.0.0",
+  "description": "AI-powered 3D Task Manager",
+  "main": "src/main/main.js",
+  "author": "Aryan Kanade",
+  "scripts": {
+    "start": "concurrently \"npm run dev:renderer\" \"wait-on tcp:5173 --timeout 60000 && npm run dev:electron\"",
+    "dev:renderer": "vite --port 5173",
+    "dev:electron": "cross-env NODE_ENV=development electron .",
+    "build": "vite build && electron-builder --win --x64",
+    "build:win": "vite build && electron-builder --win --x64",
+    "build:mac": "vite build && electron-builder --mac",
+    "postinstall": "electron-builder install-app-deps",
+    "build:renderer": "vite build",
+    "prod": "cross-env NODE_ENV=production electron ."
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.105.6",
+    "@react-three/fiber": "^8.16.8",
+    "@react-spring/three": "^9.7.3",
+    "@reduxjs/toolkit": "^2.2.5",
+    "framer-motion": "^11.2.12",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-redux": "^9.1.2",
+    "sql.js": "^1.12.0",
+    "three": "^0.165.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "31.3.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.3.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.aryan.taskmaster",
+    "productName": "TaskMaster",
+    "copyright": "Copyright \u00a9 2026 Aryan Kanade",
+    "files": [
+      "src/main/**/*",
+      "dist/**/*",
+      "node_modules/sql.js/dist/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "public/icon.png",
+        "to": "public/icon.png"
+      },
+      {
+        "from": "public/icon.ico",
+        "to": "public/icon.ico"
+      }
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "public"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.ico",
+      "signingHashAlgorithms": null,
+      "sign": null,
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TaskMaster",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "public/icon.ico",
+      "uninstallerIcon": "public/icon.ico",
+      "installerHeaderIcon": "public/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "public/icon.png",
+      "category": "public.app-category.productivity"
+    }
+  }
+}

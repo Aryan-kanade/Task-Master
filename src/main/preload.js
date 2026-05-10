@@ -1,0 +1,42 @@
+const { contextBridge, ipcRenderer } = require('electron')
+
+contextBridge.exposeInMainWorld('api', {
+  getTasks:       () => ipcRenderer.invoke('tasks:get-all'),
+  createTask:     (t) => ipcRenderer.invoke('tasks:create', t),
+  updateTask:     (t) => ipcRenderer.invoke('tasks:update', t),
+  deleteTask:     (id)=> ipcRenderer.invoke('tasks:delete', id),
+  getAnalytics:   (d) => ipcRenderer.invoke('analytics:get', d),
+  logAnalytics:   (d) => ipcRenderer.invoke('analytics:log', d),
+  aiSchedule:     (t) => ipcRenderer.invoke('ai:schedule', t),
+  aiAnalyze:      () =>  ipcRenderer.invoke('ai:analyze'),
+  aiReschedule:   (t) => ipcRenderer.invoke('ai:reschedule', t),
+  startFocus:     (id)=> ipcRenderer.send('focus:start', id),
+  stopFocus:      (id, markDone) => ipcRenderer.send('focus:stop', { id, markDone: !!markDone }),
+  openDashboard:  () =>  ipcRenderer.send('window:open-dashboard'),
+  openQuickCapture: () => ipcRenderer.send('quick-capture:open'),
+  closeQuickCapture:() => ipcRenderer.send('quick-capture:close'),
+  setBlockedSites:(s) => ipcRenderer.invoke('blocker:set-sites', s),
+  breakNotify:    () =>  ipcRenderer.send('break:notify'),
+
+  onTasksUpdated: (cb) => { const fn=(_,d)=>cb(d); ipcRenderer.on('sync:tasks-updated',fn); return ()=>ipcRenderer.removeListener('sync:tasks-updated',fn) },
+  onCurrentTask:  (cb) => { const fn=(_,d)=>cb(d); ipcRenderer.on('sync:current-task',fn); return ()=>ipcRenderer.removeListener('sync:current-task',fn) },
+  onNextTask:     (cb) => { const fn=(_,d)=>cb(d); ipcRenderer.on('sync:next-task',fn); return ()=>ipcRenderer.removeListener('sync:next-task',fn) },
+  getAIProviders: () => ipcRenderer.invoke('ai:get-providers'),
+  getAICurrent:   () => ipcRenderer.invoke('ai:get-current'),
+  hasApiKey:      () => ipcRenderer.invoke('ai:has-key'),
+  saveAIProvider: (d) => ipcRenderer.invoke('ai:save-provider', d),
+  deleteApiKey:   () => ipcRenderer.invoke('ai:delete-key'),
+  onPlayDing:     (cb) => { const fn=()=>cb(); ipcRenderer.on('play-ding',fn); return ()=>ipcRenderer.removeListener('play-ding',fn) },
+  onFocusStarted: (cb) => { const fn=(_,d)=>cb(d); ipcRenderer.on('focus:started',fn); return ()=>ipcRenderer.removeListener('focus:started',fn) },
+  onFocusStopped: (cb) => { const fn=(_,d)=>cb(d); ipcRenderer.on('focus:stopped',fn); return ()=>ipcRenderer.removeListener('focus:stopped',fn) },
+  onReminder:     (cb) => { const fn=(_,d)=>cb(d); ipcRenderer.on('task:reminder',fn); return ()=>ipcRenderer.removeListener('task:reminder',fn) },
+  // Settings persistence
+  clearAllData:    () => ipcRenderer.invoke('app:clear-data'),
+  clearAllDataFull: () => ipcRenderer.invoke('app:clear-data-full'),
+  getSetting:     (key)        => ipcRenderer.invoke('settings:get', key),
+  saveSetting:    (key, value) => ipcRenderer.invoke('settings:set', { key, value }),
+  // Calendar notes - persisted to DB
+  getAllNotes:     () => ipcRenderer.invoke('notes:get-all'),
+  saveNote:       (date, text) => ipcRenderer.invoke('notes:save', { date, text }),
+  deleteNote:     (date) => ipcRenderer.invoke('notes:delete', date),
+})
